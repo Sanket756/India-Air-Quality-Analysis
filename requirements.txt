@@ -1,4 +1,1 @@
-pandas>=2.0
-matplotlib>=3.7
-pytest>=7.0
-jupyter>=1.0
+pandas>=2.0\nnumpy>=1.24\nmatplotlib>=3.7\nopenpyxl>=3.1\npytest>=7.0\njupyter>=1.0\n
