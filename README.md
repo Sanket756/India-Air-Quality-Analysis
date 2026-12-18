@@ -1,40 +1,47 @@
 # India Air Quality Analysis (2015–2020)
 
-A reproducible exploratory data analysis project using Python, Pandas, Matplotlib and PostgreSQL-compatible SQL. The project compares historical city-level air-quality observations and explores seasonal and monthly AQI patterns.
+A reproducible data analytics project exploring daily air-quality measurements across Indian cities using Python, Pandas, NumPy, Matplotlib, SQL and Excel-ready reports.
 
 ## Dataset
-Download **Air Quality Data in India (2015–2020)** by Rohan Rao from [Kaggle](https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india). Place the `city_day.csv` file at `data/city_day.csv` (create the `data` folder if needed). The raw dataset is not bundled in this starter package.
+Download **Air Quality Data in India (2015–2020)** by Rohan Rao:
+https://www.kaggle.com/datasets/rohanrao/air-quality-data-in-india
 
-## Run
+Place `city_day.csv` in `data/`. The raw dataset is not committed to Git; `.gitignore` excludes it.
+
+## Run locally
 ```bash
 python -m venv .venv
-# Windows: .venv\Scripts\activate
+# Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python src/analysis.py
+python src/analysis.py --input data/city_day.csv --output outputs
+pytest -q
 ```
 
-Generated tables and charts are written to `outputs/`. The script calculates all metrics from the CSV at runtime; it does not hardcode findings.
+## Verified dataset profile
+The supplied source file contains **29,531 rows**, **16 columns**, and **26 cities**, covering **2015-01-01 to 2020-07-01**. It has **0 exact duplicate rows**. AQI is populated for **24,850 rows**; missing values are documented, not silently imputed.
 
-## Project structure
-```text
-India-Air-Quality-Analysis/
-├── data/                         # Put city_day.csv here (not included)
-├── outputs/                      # Generated CSV summaries and charts
-├── src/analysis.py               # Main reproducible analysis pipeline
-├── sql/analysis_queries.sql      # PostgreSQL analytical queries
-├── requirements.txt
-└── README.md
-```
+## Findings computed from the supplied dataset
+- Overall mean AQI across non-null AQI records: **166.46**.
+- Ahmedabad has the highest city-level mean AQI in this dataset: **452.12**.
+- Detailed AQI category counts and pollutant missingness are in the generated reports.
 
-## Analysis questions
-- Which cities have the highest average AQI, and how many valid observations support each average?
-- How does average AQI differ across Winter, Summer, Monsoon and Post-monsoon?
-- What does the monthly AQI trend look like across the dataset period?
-- How much data is missing, and how many duplicate rows are present?
+These are descriptive statistics for this historical dataset, not current/live AQI or causal conclusions.
 
-## Important limitations
-- This is a historical dataset ending in 2020, not a live AQI feed.
-- Missing AQI values are excluded from AQI averages, not treated as zero.
-- City comparisons can be affected by unequal observation coverage.
-- Seasonal averages are descriptive and do not establish causation.
+## Generated outputs
+- `outputs/reports/air_quality_cleaned.csv`
+- `outputs/reports/city_aqi_summary.csv`
+- `outputs/reports/seasonal_aqi_summary.csv`
+- `outputs/reports/monthly_aqi_trend.csv`
+- `outputs/reports/aqi_bucket_distribution.csv`
+- `outputs/reports/missing_value_report.csv`
+- `outputs/reports/project_summary.csv`
+- `outputs/charts/*.png`
+
+## Power BI
+Import the generated CSV reports into Power BI. Suggested pages: Overview KPIs; city comparison; monthly and seasonal trends; AQI category distribution and data quality. Suggested slicers: City, Year, Season and AQI_Bucket.
+
+## Limitations
+- Historical data ends July 2020; it is not live/current air quality.
+- Several pollutant columns have missing values. Review the missing-value report before pollutant-specific conclusions.
+- City averages can be affected by unequal observation counts; consider the `records` column.
