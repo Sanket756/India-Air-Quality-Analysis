@@ -1,0 +1,2 @@
+records,cities,start_date,end_date,duplicate_rows,aqi_available_records,overall_mean_aqi,highest_avg_aqi_city,highest_avg_aqi
+29531,26,2015-01-01,2020-07-01,0,24850,166.46,Ahmedabad,452.12
